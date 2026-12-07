@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T21:11:28.831Z",
+  "title": "Design System: Miranda Law",
+  "extensions": {
+    "colorMeta": {
+      "brand-primary": {
+        "role": "primary",
+        "displayName": "Legacy Gold",
+        "tonalRamp": [
+          "oklch(15.00% 0.10678 90.40)",
+          "oklch(26.43% 0.10678 90.40)",
+          "oklch(37.86% 0.10678 90.40)",
+          "oklch(49.29% 0.10678 90.40)",
+          "oklch(60.71% 0.10678 90.40)",
+          "oklch(72.14% 0.10678 90.40)",
+          "oklch(83.57% 0.10678 90.40)",
+          "oklch(95.00% 0.10678 90.40)"
+        ]
+      },
+      "brand-primary-hover": {
+        "role": "primary",
+        "displayName": "Legacy Gold Hover",
+        "tonalRamp": [
+          "oklch(15.00% 0.10951 90.46)",
+          "oklch(26.43% 0.10951 90.46)",
+          "oklch(37.86% 0.10951 90.46)",
+          "oklch(49.29% 0.10951 90.46)",
+          "oklch(60.71% 0.10951 90.46)",
+          "oklch(72.14% 0.10951 90.46)",
+          "oklch(83.57% 0.10951 90.46)",
+          "oklch(95.00% 0.10951 90.46)"
+        ]
+      },
+      "brand-accent": {
+        "role": "secondary",
+        "displayName": "Deep Teal",
+        "tonalRamp": [
+          "oklch(15.00% 0.06042 214.30)",
+          "oklch(26.43% 0.06042 214.30)",
+          "oklch(37.86% 0.06042 214.30)",
+          "oklch(49.29% 0.06042 214.30)",
+          "oklch(60.71% 0.06042 214.30)",
+          "oklch(72.14% 0.06042 214.30)",
+          "oklch(83.57% 0.06042 214.30)",
+          "oklch(95.00% 0.06042 214.30)"
+        ]
+      },
+      "brand-accent-dark": {
+        "role": "secondary",
+        "displayName": "Dark Deep Teal",
+        "tonalRamp": [
+          "oklch(15.00% 0.03528 212.72)",
+          "oklch(26.43% 0.03528 212.72)",
+          "oklch(37.86% 0.03528 212.72)",
+          "oklch(49.29% 0.03528 212.72)",
+          "oklch(60.71% 0.03528 212.72)",
+          "oklch(72.14% 0.03528 212.72)",
+          "oklch(83.57% 0.03528 212.72)",
+          "oklch(95.00% 0.03528 212.72)"
+        ]
+      },
+      "surface-light": {
+        "role": "neutral",
+        "displayName": "Floral White",
+        "tonalRamp": [
+          "oklch(15.00% 0.00980 87.47)",
+          "oklch(26.43% 0.00980 87.47)",
+          "oklch(37.86% 0.00980 87.47)",
+          "oklch(49.29% 0.00980 87.47)",
+          "oklch(60.71% 0.00980 87.47)",
+          "oklch(72.14% 0.00980 87.47)",
+          "oklch(83.57% 0.00980 87.47)",
+          "oklch(95.00% 0.00980 87.47)"
+        ]
+      },
+      "surface-warm": {
+        "role": "neutral",
+        "displayName": "Warm Sand",
+        "tonalRamp": [
+          "oklch(15.00% 0.03596 91.14)",
+          "oklch(26.43% 0.03596 91.14)",
+          "oklch(37.86% 0.03596 91.14)",
+          "oklch(49.29% 0.03596 91.14)",
+          "oklch(60.71% 0.03596 91.14)",
+          "oklch(72.14% 0.03596 91.14)",
+          "oklch(83.57% 0.03596 91.14)",
+          "oklch(95.00% 0.03596 91.14)"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Charcoal",
+        "tonalRamp": [
+          "oklch(15.00% 0.00000 0.00)",
+          "oklch(26.43% 0.00000 0.00)",
+          "oklch(37.86% 0.00000 0.00)",
+          "oklch(49.29% 0.00000 0.00)",
+          "oklch(60.71% 0.00000 0.00)",
+          "oklch(72.14% 0.00000 0.00)",
+          "oklch(83.57% 0.00000 0.00)",
+          "oklch(95.00% 0.00000 0.00)"
+        ]
+      },
+      "surface-dark-alt": {
+        "role": "neutral",
+        "displayName": "Alternate Charcoal",
+        "tonalRamp": [
+          "oklch(15.00% 0.00000 0.00)",
+          "oklch(26.43% 0.00000 0.00)",
+          "oklch(37.86% 0.00000 0.00)",
+          "oklch(49.29% 0.00000 0.00)",
+          "oklch(60.71% 0.00000 0.00)",
+          "oklch(72.14% 0.00000 0.00)",
+          "oklch(83.57% 0.00000 0.00)",
+          "oklch(95.00% 0.00000 0.00)"
+        ]
+      },
+      "surface-dark-muted": {
+        "role": "neutral",
+        "displayName": "Muted Charcoal",
+        "tonalRamp": [
+          "oklch(15.00% 0.00000 0.00)",
+          "oklch(26.43% 0.00000 0.00)",
+          "oklch(37.86% 0.00000 0.00)",
+          "oklch(49.29% 0.00000 0.00)",
+          "oklch(60.71% 0.00000 0.00)",
+          "oklch(72.14% 0.00000 0.00)",
+          "oklch(83.57% 0.00000 0.00)",
+          "oklch(95.00% 0.00000 0.00)"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Raised Paper",
+        "tonalRamp": [
+          "oklch(15.00% 0.00693 88.64)",
+          "oklch(26.43% 0.00693 88.64)",
+          "oklch(37.86% 0.00693 88.64)",
+          "oklch(49.29% 0.00693 88.64)",
+          "oklch(60.71% 0.00693 88.64)",
+          "oklch(72.14% 0.00693 88.64)",
+          "oklch(83.57% 0.00693 88.64)",
+          "oklch(95.00% 0.00693 88.64)"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.00337 84.57)",
+          "oklch(26.43% 0.00337 84.57)",
+          "oklch(37.86% 0.00337 84.57)",
+          "oklch(49.29% 0.00337 84.57)",
+          "oklch(60.71% 0.00337 84.57)",
+          "oklch(72.14% 0.00337 84.57)",
+          "oklch(83.57% 0.00337 84.57)",
+          "oklch(95.00% 0.00337 84.57)"
+        ]
+      },
+      "text-on-dark-muted": {
+        "role": "neutral",
+        "displayName": "Muted Paper",
+        "tonalRamp": [
+          "oklch(15.00% 0.00762 80.72)",
+          "oklch(26.43% 0.00762 80.72)",
+          "oklch(37.86% 0.00762 80.72)",
+          "oklch(49.29% 0.00762 80.72)",
+          "oklch(60.71% 0.00762 80.72)",
+          "oklch(72.14% 0.00762 80.72)",
+          "oklch(83.57% 0.00762 80.72)",
+          "oklch(95.00% 0.00762 80.72)"
+        ]
+      },
+      "border-default": {
+        "role": "neutral",
+        "displayName": "Default Border",
+        "tonalRamp": [
+          "oklch(15.00% 0.00000 0.00)",
+          "oklch(26.43% 0.00000 0.00)",
+          "oklch(37.86% 0.00000 0.00)",
+          "oklch(49.29% 0.00000 0.00)",
+          "oklch(60.71% 0.00000 0.00)",
+          "oklch(72.14% 0.00000 0.00)",
+          "oklch(83.57% 0.00000 0.00)",
+          "oklch(95.00% 0.00000 0.00)"
+        ]
+      },
+      "border-brand": {
+        "role": "primary",
+        "displayName": "Legacy Gold Border",
+        "tonalRamp": [
+          "oklch(15.00% 0.10678 90.40)",
+          "oklch(26.43% 0.10678 90.40)",
+          "oklch(37.86% 0.10678 90.40)",
+          "oklch(49.29% 0.10678 90.40)",
+          "oklch(60.71% 0.10678 90.40)",
+          "oklch(72.14% 0.10678 90.40)",
+          "oklch(83.57% 0.10678 90.40)",
+          "oklch(95.00% 0.10678 90.40)"
+        ]
+      },
+      "tertiary-warm": {
+        "role": "tertiary",
+        "displayName": "Warm Earth",
+        "tonalRamp": [
+          "oklch(15.00% 0.11061 55.73)",
+          "oklch(26.43% 0.11061 55.73)",
+          "oklch(37.86% 0.11061 55.73)",
+          "oklch(49.29% 0.11061 55.73)",
+          "oklch(60.71% 0.11061 55.73)",
+          "oklch(72.14% 0.11061 55.73)",
+          "oklch(83.57% 0.11061 55.73)",
+          "oklch(95.00% 0.11061 55.73)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Homepage Display",
+        "purpose": "Final homepage hero; responsive override at 720px."
+      },
+      "display-interior": {
+        "displayName": "Interior Display",
+        "purpose": "Shared interior hero, with small-screen and page-specific overrides."
+      },
+      "headline": {
+        "displayName": "Section Headline",
+        "purpose": "Shared section headings."
+      },
+      "title": {
+        "displayName": "Homepage Card Title",
+        "purpose": "Service and benefit titles; editorial cards use their own size."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Shared page copy."
+      },
+      "reading": {
+        "displayName": "Article Reading",
+        "purpose": "Article prose, up to 72ch."
+      },
+      "label": {
+        "displayName": "Section Eyebrow",
+        "purpose": "Uppercase signature labels; homepage uses smaller contextual sizes."
+      },
+      "navigation": {
+        "displayName": "Navigation",
+        "purpose": "Desktop uppercase navigation links."
+      }
+    },
+    "shadows": [
+      {
+        "name": "desktop-submenu",
+        "value": "0 18px 45px rgba(26, 44, 55, 0.25)",
+        "purpose": "Desktop navigation overlay; removed on mobile."
+      },
+      {
+        "name": "cookie-notice",
+        "value": "0 0.5rem 2rem rgba(0, 0, 0, 0.2)",
+        "purpose": "Fixed cookie notice above page content."
+      },
+      {
+        "name": "intake-hover",
+        "value": "0 8px 20px rgb(41 69 75 / 18%)",
+        "purpose": "Enabled inquiry-submit hover with 2px lift."
+      },
+      {
+        "name": "header-edge",
+        "value": "0 1px 0 rgba(250, 247, 240, 0.1)",
+        "purpose": "Hairline header edge, not card elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "button-transform",
+        "value": "0.18s cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Shared button transform feedback."
+      },
+      {
+        "name": "color-feedback",
+        "value": "0.2s ease",
+        "purpose": "Shared background and navigation color feedback."
+      },
+      {
+        "name": "local-feedback",
+        "value": "0.18s ease",
+        "purpose": "Inquiry, contact, linked-card, and arrow state feedback."
+      },
+      {
+        "name": "hero-reveal",
+        "value": "0.65s cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "16px hero entrance with 0.06s child stagger, only with no motion preference."
+      },
+      {
+        "name": "trust-strip",
+        "value": "30s linear infinite",
+        "purpose": "Existing trust strip translation; disabled for reduced motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Source animation/transition duration override; trust duplicate hidden and smooth scroll removed."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "navigation-collapse",
+        "value": "1120px"
+      },
+      {
+        "name": "homepage-grid-collapse",
+        "value": "960px"
+      },
+      {
+        "name": "contact-stack",
+        "value": "900px"
+      },
+      {
+        "name": "content-stack",
+        "value": "800px"
+      },
+      {
+        "name": "homepage-phone",
+        "value": "720px"
+      },
+      {
+        "name": "small-phone",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Shared Brass Button",
+      "kind": "button",
+      "refersTo": "button-brass",
+      "description": "Existing follow-up preview action; distinct font weight and sand hover.",
+      "html": "<button class=\"ds-brass\" type=\"button\">Return to the questionnaire<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button>",
+      "css": ".ds-brass{display:inline-flex;align-items:center;gap:13px;padding:14px 19px;border:0;border-radius:var(--radius,0px);background:var(--color-brand-primary,#a98d3a);color:var(--color-text-dark,#2c2c2c);font:600 14px/1.7 \"Manrope\",sans-serif;cursor:pointer;transition:transform .18s cubic-bezier(.23,1,.32,1),background .2s ease;}.ds-brass:hover{background:var(--color-surface-warm,#e6ddc3);}.ds-brass:focus-visible{outline:2px solid var(--color-brand-primary,#a98d3a);outline-offset:4px;}.ds-brass:active{transform:scale(.97);}@media(prefers-reduced-motion:reduce){.ds-brass{transition-duration:.01ms!important;}}"
+    },
+    {
+      "name": "Homepage Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Base homepage action; hero/contact variants are larger in the source.",
+      "html": "<button class=\"ds-primary\" type=\"button\">Schedule a Free Initial Consultation</button>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;gap:13px;min-height:54px;padding:15px 21px;border:0;border-radius:var(--radius,0px);background:var(--color-brand-primary,#a98d3a);color:var(--color-text-dark,#2c2c2c);font:700 15px/1.35 \"Manrope\",sans-serif;cursor:pointer;transition:transform .18s cubic-bezier(.23,1,.32,1),background .2s ease;}.ds-primary:hover{background:var(--color-brand-primary-hover,#b89b46);}.ds-primary:focus-visible{outline:2px solid var(--color-surface-light,#faf7f0);outline-offset:2px;box-shadow:0 0 0 5px var(--color-focus-ring,#a98d3a);}.ds-primary:active{transform:scale(.97);}@media (prefers-reduced-motion:reduce){.ds-primary,.ds-intake,.ds-intake::after,.ds-contact,.ds-card,.ds-card svg{transition-duration:0.01ms!important;}}"
+    },
+    {
+      "name": "Inquiry Submit Button",
+      "kind": "button",
+      "refersTo": "button-intake",
+      "description": "Distinct inquiry action with gold bottom border; disabled means sending.",
+      "html": "<button class=\"ds-intake\" type=\"button\">Send inquiry</button>",
+      "css": ".ds-intake{min-width:220px;min-height:56px;padding:14px 22px;display:inline-flex;align-items:center;justify-content:center;gap:14px;border:1px solid var(--color-brand-accent-dark,#29454b);border-bottom:4px solid var(--color-brand-primary,#a98d3a);border-radius:var(--radius,0px);background:var(--color-brand-accent-dark,#29454b);color:var(--color-text-on-dark,#faf7f0);font:700 14px \"Manrope\",sans-serif;letter-spacing:.045em;cursor:pointer;transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease;}.ds-intake::after{content:\"→\";font-size:19px;line-height:1;transition:transform .18s ease;}.ds-intake:hover:not(:disabled){transform:translateY(-2px);background:var(--color-brand-accent,#265d69);box-shadow:0 8px 20px rgb(41 69 75 / 18%);}.ds-intake:hover:not(:disabled)::after{transform:translateX(3px);}.ds-intake:focus-visible{outline:3px solid var(--color-brand-primary,#a98d3a);outline-offset:4px;}.ds-intake:disabled{cursor:wait;opacity:.72;}.ds-intake:active{transform:scale(.97);}@media (prefers-reduced-motion:reduce){.ds-primary,.ds-intake,.ds-intake::after,.ds-contact,.ds-card,.ds-card svg{transition-duration:0.01ms!important;}}"
+    },
+    {
+      "name": "Call Contact Action",
+      "kind": "button",
+      "refersTo": "contact-call",
+      "description": "Filled call action, normally paired with an outlined text action.",
+      "html": "<button class=\"ds-contact ds-call\" type=\"button\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.91-8.67A2 2 0 0 1 3.26 1.15h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L7.23 9.05a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.92z\"/></svg>Call</button>",
+      "css": ".ds-contact{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:11px 16px;border:1px solid var(--color-surface-warm,#e6ddc3);border-radius:var(--radius,0px);font:700 15px/1.3 \"Manrope\",sans-serif;text-align:center;cursor:pointer;transition:background-color .18s ease,color .18s ease,border-color .18s ease;}.ds-call{background:var(--color-surface-warm,#e6ddc3);color:var(--color-text-dark,#2c2c2c);}.ds-contact:hover{background:var(--color-surface-light,#faf7f0);border-color:var(--color-surface-light,#faf7f0);color:var(--color-text-dark,#2c2c2c);}.ds-contact:focus-visible{outline:2px solid var(--color-brand-primary,#a98d3a);outline-offset:4px;}@media (prefers-reduced-motion:reduce){.ds-primary,.ds-intake,.ds-intake::after,.ds-contact,.ds-card,.ds-card svg{transition-duration:0.01ms!important;}}"
+    },
+    {
+      "name": "Text Contact Action",
+      "kind": "button",
+      "refersTo": "contact-text",
+      "description": "Outlined text action shown on its established dark section context.",
+      "html": "<div class=\"ds-dark-context\"><button class=\"ds-contact\" type=\"button\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\"/><path d=\"M12 18h.01\"/></svg>Text</button></div>",
+      "css": ".ds-dark-context{padding:16px;background:var(--color-surface-dark,#2c2c2c);}.ds-contact{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:11px 16px;border:1px solid var(--color-surface-warm,#e6ddc3);border-radius:var(--radius,0px);background:transparent;color:var(--color-surface-light,#faf7f0);font:700 15px/1.3 \"Manrope\",sans-serif;text-align:center;cursor:pointer;transition:background-color .18s ease,color .18s ease,border-color .18s ease;}.ds-contact:hover{background:var(--color-surface-light,#faf7f0);border-color:var(--color-surface-light,#faf7f0);color:var(--color-text-dark,#2c2c2c);}.ds-contact:focus-visible{outline:2px solid var(--color-brand-primary,#a98d3a);outline-offset:4px;}@media (prefers-reduced-motion:reduce){.ds-primary,.ds-intake,.ds-intake::after,.ds-contact,.ds-card,.ds-card svg{transition-duration:0.01ms!important;}}"
+    },
+    {
+      "name": "Inquiry Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Contact-page field; browser-native focus, no invented custom validation state.",
+      "html": "<label class=\"ds-field\">Your name<input class=\"ds-input\" name=\"name\" autocomplete=\"name\" maxlength=\"120\" placeholder=\"Name\" required></label>",
+      "css": ".ds-field{display:grid;gap:.4rem;font:600 16px/1.6 \"Manrope\",sans-serif;color:var(--color-text-dark,#2c2c2c);}.ds-input{width:100%;padding:.75rem;border:1px solid rgba(44,44,44,.28);border-radius:var(--radius,0px);background:#fff;font:inherit;}"
+    },
+    {
+      "name": "Desktop Navigation",
+      "kind": "nav",
+      "description": "Top-level desktop links and current/contact states; source Vue owns menu behavior.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Navigation specimen\"><a class=\"ds-nav-link\" href=\"#estate-planning\" aria-current=\"page\">Estate Planning</a><a class=\"ds-nav-link\" href=\"#about\">About</a><a class=\"ds-nav-contact\" href=\"#contact\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(8px,1.25vw,20px);min-height:84px;background:var(--color-surface-dark,#2c2c2c);}.ds-nav a{display:inline-flex;align-items:center;min-height:44px;font:400 15px/1.35 \"Manrope\",sans-serif;letter-spacing:.065em;text-transform:uppercase;text-decoration:none;transition:color .2s ease;}.ds-nav-link{padding:10px 2px;color:rgba(250,247,240,.9);}.ds-nav-link:hover{color:var(--color-surface-light,#faf7f0);}.ds-nav a[aria-current=\"page\"]{color:var(--color-surface-light,#faf7f0);text-decoration:underline;text-decoration-color:var(--color-brand-primary,#a98d3a);text-decoration-thickness:2px;text-underline-offset:7px;}.ds-nav .ds-nav-contact{padding:10px 20px;background:var(--color-brand-primary,#a98d3a);color:var(--color-text-dark,#2c2c2c);font-weight:700;}.ds-nav-contact:hover{background:var(--color-brand-primary-hover,#b89b46);}.ds-nav a:focus-visible{outline:2px solid var(--color-brand-primary,#a98d3a);outline-offset:4px;}@media(prefers-reduced-motion:reduce){.ds-nav a{transition-duration:.01ms!important;}}"
+    },
+    {
+      "name": "Linked Editorial Card",
+      "kind": "card",
+      "refersTo": "editorial-card",
+      "description": "Paper editorial card with source copy, link hover, and focus-within treatment.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-card-number\">01</span><h3 class=\"ds-card-title\">Wills</h3><p class=\"ds-card-body\">Decide who receives your property, who handles your estate, and how you want your affairs managed.</p><a class=\"ds-card-link\" href=\"#wills\">Learn About Wills<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a></article>",
+      "css": ".ds-card{display:flex;flex-direction:column;min-height:270px;padding:34px;background:var(--color-surface-light,#faf7f0);color:var(--color-text-dark,#2c2c2c);border-radius:var(--radius,0px);transition:background-color .18s ease,outline-color .18s ease;}.ds-card:hover{background:var(--color-surface-raised,#fffdf8);}.ds-card:focus-within{position:relative;outline:2px solid var(--color-focus-ring,#a98d3a);outline-offset:-4px;}.ds-card-number{margin-bottom:28px;color:var(--color-brand-primary,#a98d3a);font:400 12px \"Manrope\",sans-serif;letter-spacing:.14em;}.ds-card-title{margin:0 0 12px;font:400 28px/1.2 \"DM Serif Display\",serif;}.ds-card-body{margin:0;color:rgba(26,44,55,.68);font:400 18px/1.7 \"Manrope\",sans-serif;}.ds-card-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:auto;color:var(--color-brand-accent,#265d69);font:700 14px/1.4 \"Manrope\",sans-serif;text-decoration:underline;text-underline-offset:4px;}.ds-card-link svg{transition:transform .18s ease;}.ds-card-link:hover svg,.ds-card-link:focus-visible svg{transform:translate(3px,-3px);}.ds-card-link:focus-visible{outline:2px solid var(--color-brand-primary,#a98d3a);outline-offset:4px;}@media (prefers-reduced-motion:reduce){.ds-primary,.ds-intake,.ds-intake::after,.ds-contact,.ds-card,.ds-card svg{transition-duration:0.01ms!important;}}"
+    },
+    {
+      "name": "Section Eyebrow",
+      "kind": "custom",
+      "description": "Shared dark-tone eyebrow; homepage dark-tone text has its own Charcoal override.",
+      "html": "<p class=\"ds-eyebrow\"><span class=\"ds-eyebrow-rule\" aria-hidden=\"true\"></span>Estate planning</p>",
+      "css": ".ds-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 26px;color:var(--color-brand-accent,#265d69);font:400 14px/1.45 \"Manrope\",sans-serif;text-transform:uppercase;letter-spacing:.18em;}.ds-eyebrow-rule{display:inline-block;width:29px;height:1px;background:var(--color-brand-primary,#a98d3a);}"
+    },
+    {
+      "name": "Homepage FAQ Open Row",
+      "kind": "custom",
+      "description": "Open visual state only; FaqAccordion.vue owns actual single-open state and ARIA IDs.",
+      "html": "<div class=\"ds-faq\"><button class=\"ds-faq-question\" type=\"button\" aria-expanded=\"true\" aria-controls=\"ds-faq-answer\"><span>What documents are usually included in an estate plan?</span><span class=\"ds-faq-sign\" aria-hidden=\"true\">−</span></button><p class=\"ds-faq-answer\" id=\"ds-faq-answer\">Many plans include a will, financial power of attorney, and health care directives. A trust may be appropriate depending on the family, property, and goals involved.</p></div>",
+      "css": ".ds-faq{border-top:1px solid rgba(44,44,44,.28);border-bottom:1px solid rgba(44,44,44,.28);background:var(--color-surface-warm,#e6ddc3);color:var(--color-text-dark,#2c2c2c);}.ds-faq-question{width:100%;min-height:64px;padding:23px 0;border:0;background:transparent;color:inherit;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;font:400 23px \"DM Serif Display\",serif;cursor:pointer;}.ds-faq-question:focus-visible{outline:2px solid var(--color-brand-primary,#a98d3a);outline-offset:4px;}.ds-faq-sign{color:var(--color-brand-primary,#a98d3a);}.ds-faq-answer{color:rgba(44,44,44,.72);max-width:530px;padding:0 45px 24px 0;margin:0;font:400 18px/1.7 \"Manrope\",sans-serif;}@media(max-width:800px){.ds-faq-question{font-size:22px;}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Estate Planning Desk",
+    "overview": "Restrained and editorial, with legal credibility balanced by personal warmth.\nGenerous space, clear typography, warm surfaces, and deliberate rules evoke an\norderly desk where a knowledgeable attorney explains an important decision.\nAvoid corporate coldness and fear-based imagery.\n\nComponents are **precise and restrained**. Serif headings establish authority;\nplain interface text and familiar controls keep the experience approachable.\nFull-width tonal sections provide structure without turning every item into a\nfloating panel. Existing desk imagery, firm marks, and attorney portrait carry\nthe identity; this document does not authorize replacing them.",
+    "keyCharacteristics": [
+      "Editorial serif headings paired with a practical sans serif.",
+      "Floral White and Charcoal foundations, supported by Warm Sand.",
+      "Legacy Gold for emphasis and action; Deep Teal for deliberate contrast.",
+      "Square geometry, thin dividing rules, and readable content measures.",
+      "Tonal depth, selective overlay shadows, and restrained interaction feedback."
+    ],
+    "rules": [
+      {
+        "name": "The Neutral Foundation Rule",
+        "body": "Keep paper and Charcoal dominant. Use gold for\naction and emphasis, not long passages of body text. Teal is an intentional\ncontrast surface rather than a replacement for every neutral area.",
+        "section": "colors"
+      },
+      {
+        "name": "The Role Before Scale Rule",
+        "body": "Reuse the observed role and page context. The\nsite has fluid and contextual sizes, not a declared modular type ratio; do not\ninvent a universal scale or reduce every heading to one size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Selective Lift Rule",
+        "body": "Keep ordinary content grounded. Reuse established\noverlay and interaction shadows instead of applying a shadow to every container.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** preserve the existing fonts, semantic palette, and approved imagery.",
+      "**Do** use tonal section changes, spacing, and rules to establish hierarchy.",
+      "**Do** retain each page family's type sizes and responsive behavior.",
+      "**Do** preserve visible keyboard feedback and reduced-motion behavior.",
+      "**Do** apply interactive card treatment only when the card contains a link.",
+      "**Do** check translated labels and body copy at desktop, tablet, and phone widths."
+    ],
+    "donts": [
+      "**Don't** replace the established identity with generic corporate or fear-based imagery.",
+      "**Don't** use gold for long body text or turn every section into an accent surface.",
+      "**Don't** introduce pill geometry or blanket card shadows as a new default.",
+      "**Don't** flatten the distinct homepage, intake, and contact-action button variants.",
+      "**Don't** fabricate a spacing scale, type ratio, component family, or field state.",
+      "**Don't** treat generated preview ramps as approved production colors."
+    ]
+  }
+}
