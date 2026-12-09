@@ -30,6 +30,7 @@ No `.env` file is required. Development normally runs at `http://localhost:3000`
 | `pnpm dev`            | Start Nuxt development mode                                       |
 | `pnpm prepare`        | Regenerate Nuxt and collection types                              |
 | `pnpm lint`           | Run ESLint                                                        |
+| `pnpm knip`           | Report unused files, exports, and dependency issues               |
 | `pnpm typecheck`      | Run strict Nuxt/Vue/TypeScript checks                             |
 | `pnpm test`           | Run collection, domain-schema, translation, blog, and URL tests   |
 | `pnpm format:check`   | Check Prettier formatting                                         |
@@ -39,6 +40,14 @@ No `.env` file is required. Development normally runs at `http://localhost:3000`
 | `pnpm verify`         | Run all checks, generate, and inspect the output                  |
 | `pnpm verify:release` | Run`verify`, then require every translation review to be approved |
 | `pnpm preview`        | Serve the generated output locally                                |
+
+Run `pnpm prepare` before `pnpm knip` in a fresh checkout so Knip can read
+Nuxt's generated component and composable auto-import declarations. The Nuxt and
+Vitest plugins discover framework routes and tests; `knip.json` adds the content
+configuration, scripts, source files, and Nuxt aliases. `vue-tsc` is excluded from
+unused-dependency reporting because `nuxt typecheck` invokes it indirectly.
+Findings are review candidates; the command does not modify files and is not part
+of `pnpm check` or CI.
 
 ### Runtime activation
 

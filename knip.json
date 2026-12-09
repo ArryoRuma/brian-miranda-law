@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["content.config.ts!", "scripts/**/*.mjs"],
+  "project": [
+    "app/**/*.{ts,vue,css}",
+    "lib/**/*.ts",
+    "server/**/*.ts",
+    "scripts/**/*.mjs",
+    "tests/**/*.ts",
+    "*.{ts,mjs}"
+  ],
+  "paths": {
+    "~/*": ["app/*"],
+    "@/*": ["app/*"],
+    "~~/*": ["./*"],
+    "@@/*": ["./*"]
+  },
+  "ignoreDependencies": ["vue-tsc"]
+}
