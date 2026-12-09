@@ -210,6 +210,11 @@ Do not invent translations. An English change and its translation refresh should
 - Spanish and Portuguese use `/es` and `/pt`.
 - `/start/{en|es|pt}` and `/start/{en|es|pt}/what-happens-next` stay outside Nuxt i18n, are prerendered, and are `noindex`/excluded from the sitemap.
 - Blog pages remain English-only.
+- The header uses Nuxt UI's `ULocaleSelect` for presentation and
+  `useSiteLocale().switchLocalePath()` for equivalent-page switching, falling
+  back to the selected language's homepage when no translation exists. The
+  picker's Brazilian Portuguese code `pt-BR` maps to the existing `pt` route code.
+  Nuxt UI font loading and color mode are disabled to preserve the site theme.
 - `usePageSeo()` owns canonical, hreflang, robots, Open Graph, and Twitter metadata.
 - Page components add only their page-specific structured data.
 

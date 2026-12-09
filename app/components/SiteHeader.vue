@@ -1,9 +1,20 @@
 <script setup lang="ts">
-import { ChevronDown, Menu, Phone, X } from "@lucide/vue";
+import { Check, ChevronDown, Menu, Phone, X } from "@lucide/vue";
+import { en, es, pt_br } from "@nuxt/ui/locale";
 import { getPhoneHref } from "~/data/routes";
 
 const route = useRoute();
-const { homePath, languageLinks, locale, localizePath } = useSiteLocale();
+const { homePath, locale, localizePath, switchLocalePath } = useSiteLocale();
+const pickerLocales = [en, es, { ...pt_br, name: "Português" }];
+const pickerLocale = computed(() =>
+  locale.value === "pt" ? pt_br.code : locale.value
+);
+
+function switchLanguage(code: string) {
+  const target = code === pt_br.code ? "pt" : code;
+  if (target !== "en" && target !== "es" && target !== "pt") return;
+  return navigateTo(switchLocalePath(target));
+}
 const siteCopy = useSiteCopy();
 const navigation = computed(() =>
   siteCopy.value.site.navigation.primary.filter(item => item.id !== "resources")
@@ -117,24 +128,21 @@ onBeforeUnmount(() => {
         :aria-label="copy.questionnairesAriaLabel"
       >
         <span class="top-bar-languages-label">{{ topBarCopy.languages }}</span>
-        <template v-for="(item, index) in languageLinks" :key="item.code">
-          <span v-if="index > 0" aria-hidden="true">·</span>
-          <NuxtLink
-            :to="item.href"
-            :aria-label="
-              copy.questionnaireLinkAriaLabel.replace(
-                '{language}',
-                item.language
-              )
-            "
-            :aria-current="locale === item.code ? 'page' : undefined"
-          >
-            <span class="top-bar-language-full">{{ item.language }}</span>
-            <span class="top-bar-language-short" aria-hidden="true">{{
-              item.label
-            }}</span>
-          </NuxtLink>
-        </template>
+        <ULocaleSelect
+          :model-value="pickerLocale"
+          :locales="pickerLocales"
+          :aria-label="copy.questionnairesAriaLabel"
+          :trailing-icon="ChevronDown"
+          :selected-icon="Check"
+          :search-input="false"
+          variant="none"
+          class="header-locale-select"
+          :ui="{
+            content: 'header-locale-content',
+            item: 'header-locale-item',
+          }"
+          @update:model-value="switchLanguage"
+        />
       </div>
     </div>
   </div>

@@ -31,22 +31,22 @@ visual CMS, client portal, visitor database, ORM, or migration workflow.
 
 ## Repository structure
 
-| Path                                    | Responsibility                                                                                                                     |
-| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `content/site/`                       | Canonical English copy: shared identity/navigation, home, editorial pages, resources, legal policies, contact, previews, locations |
-| `content/site/localization/`          | ES/PT overlays and `review.yml` release metadata                                                                                 |
-| `content/blog/`                       | English Markdown articles and unpublished template                                                                                 |
-| `lib/content/`                        | Zod models, assembly, localization, publication, locations, and route helpers                                                      |
-| `lib/seo/`                            | Shared structured data and curated `llms.txt` generation                                                                         |
-| `app/pages/`                          | Home, catch-all marketing/resource/legal resolver, blog, locations, and `/start` previews                                        |
-| `app/components/`                     | Shared layout, typed sections, specialized page bodies, intake form                                                                |
-| `app/composables/`                    | Copy, locale links, blog access, and page SEO                                                                                      |
-| `app/assets/css/main.css`             | Global design tokens and primary styles                                                                                            |
-| `server/api/`                         | Public intake endpoints and generated sitemap source                                                                               |
-| `server/routes/`, `server/plugins/` | Generated `/agents.json` and runtime missing-page handling                                                                       |
-| `public/`                             | Approved images, logos, icons, and other static assets                                                                             |
+| Path                                | Responsibility                                                                                                                     |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `content/site/`                     | Canonical English copy: shared identity/navigation, home, editorial pages, resources, legal policies, contact, previews, locations |
+| `content/site/localization/`        | ES/PT overlays and `review.yml` release metadata                                                                                   |
+| `content/blog/`                     | English Markdown articles and unpublished template                                                                                 |
+| `lib/content/`                      | Zod models, assembly, localization, publication, locations, and route helpers                                                      |
+| `lib/seo/`                          | Shared structured data and curated `llms.txt` generation                                                                           |
+| `app/pages/`                        | Home, catch-all marketing/resource/legal resolver, blog, locations, and `/start` previews                                          |
+| `app/components/`                   | Shared layout, typed sections, specialized page bodies, intake form                                                                |
+| `app/composables/`                  | Copy, locale links, blog access, and page SEO                                                                                      |
+| `app/assets/css/main.css`           | Global design tokens and primary styles                                                                                            |
+| `server/api/`                       | Public intake endpoints and generated sitemap source                                                                               |
+| `server/routes/`, `server/plugins/` | Generated `/agents.json` and runtime missing-page handling                                                                         |
+| `public/`                           | Approved images, logos, icons, and other static assets                                                                             |
 | `tests/unit/`, `tests/static/`      | Domain/helper tests and generated-output assertions                                                                                |
-| `.agents/skills/`                     | Project workflows for design, content sections, and copy                                                                           |
+| `.agents/skills/`                   | Project workflows for design, content sections, and copy                                                                           |
 
 Treat `.nuxt/`, `.output/`, `.vercel/`, `.data/`, and `dist` as generated/local
 artifacts. Never edit their output to implement a source change.
@@ -56,24 +56,24 @@ artifacts. Never edit their output to implement a source change.
 Use `nvm use` (or another Node 24 manager), `corepack enable`, then
 `pnpm install --frozen-lockfile`. No `.env` is required to develop/generate pages.
 
-| Command                                     | Purpose                                                               |
-| ------------------------------------------- | --------------------------------------------------------------------- |
-| `pnpm dev`                                | Development server, normally port 3000                                |
-| `pnpm prepare`                            | Regenerate Nuxt types/configuration                                   |
-| `pnpm lint`                               | ESLint                                                                |
-| `pnpm typecheck`                          | Nuxt/Vue/TypeScript checking; builds do not run this automatically    |
-| `pnpm test`                               | Vitest unit tests                                                     |
-| `pnpm format:check`                       | Repository Prettier check                                             |
-| `pnpm exec prettier --check AGENTS.md`    | Focused check for this guide                                          |
-| `pnpm check`                              | Lint, typecheck, unit tests, formatting in sequence                   |
+| Command                                   | Purpose                                                             |
+| ----------------------------------------- | ------------------------------------------------------------------- |
+| `pnpm dev`                                | Development server, normally port 3000                              |
+| `pnpm prepare`                            | Regenerate Nuxt types/configuration                                 |
+| `pnpm lint`                               | ESLint                                                              |
+| `pnpm typecheck`                          | Nuxt/Vue/TypeScript checking; builds do not run this automatically  |
+| `pnpm test`                               | Vitest unit tests                                                   |
+| `pnpm format:check`                       | Repository Prettier check                                           |
+| `pnpm exec prettier --check AGENTS.md`    | Focused check for this guide                                        |
+| `pnpm check`                              | Lint, typecheck, unit tests, formatting in sequence                 |
 | `pnpm generate`                           | Generate static output in `.output/public`                          |
-| `pnpm test:static`                        | Test existing output; regenerate after source changes                 |
+| `pnpm test:static`                        | Test existing output; regenerate after source changes               |
 | `pnpm verify`                             | `check`, generation, then static tests; implementation handoff gate |
 | `pnpm verify:release`                     | `verify` plus translation approval gate                             |
-| `pnpm build`                              | Build Nitro application and prerendered pages                         |
-| `NITRO_PRESET=vercel pnpm build`          | Build Vercel deployment bundle                                        |
-| `VERIFY_VERCEL_OUTPUT=1 pnpm test:static` | Also validate generated Vercel output after that build                |
-| `pnpm preview`                            | Preview the most recent build output                                  |
+| `pnpm build`                              | Build Nitro application and prerendered pages                       |
+| `NITRO_PRESET=vercel pnpm build`          | Build Vercel deployment bundle                                      |
+| `VERIFY_VERCEL_OUTPUT=1 pnpm test:static` | Also validate generated Vercel output after that build              |
+| `pnpm preview`                            | Preview the most recent build output                                |
 
 There are no application database commands. Use Node 24 before diagnosing
 native SQLite binding errors; run `pnpm prepare` if generated types/config are

@@ -1,3 +1,18 @@
 {
-  "buildPath": "code"
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "app/assets/css/main.css"
+        ],
+        "createdAt": "2026-12-09T14:58:02.903Z",
+        "reason": "Agent reviewed: existing .blog-article-body blockquote uses a conventional quotation rule, not a card accent; unchanged by the language-picker task."
+      }
+    ]
+  }
 }

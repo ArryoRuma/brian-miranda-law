@@ -9,3 +9,5 @@ ideas.md
 pnpm-lock.yaml
 *.min.js
 *.min.css
+.impeccable
+public

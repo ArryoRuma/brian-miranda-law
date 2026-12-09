@@ -1,7 +1,6 @@
 import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import tailwindcss from "@tailwindcss/vite";
 import { defineNuxtModule } from "nuxt/kit";
 import type { ModuleOptions as SchemaOrgOptions } from "nuxt-schema-org";
 import { localeDefinitions } from "./lib/content/localization";
@@ -33,6 +32,30 @@ const curatedLlmsTxtModule = defineNuxtModule({
   },
 });
 
+// Nuxt UI auto-registers prose with Content present, even with prose: false.
+// Keep the existing article renderers; this integration only needs LocaleSelect.
+const preserveContentRenderersModule = defineNuxtModule({
+  meta: { name: "preserve-content-renderers" },
+  setup(_options, nuxt) {
+    nuxt.hook("modules:done", () => {
+      nuxt.hook("components:dirs", directories => {
+        for (let index = directories.length - 1; index >= 0; index--) {
+          const directory = directories[index]!;
+          const path =
+            typeof directory === "string" ? directory : directory.path;
+          if (
+            /@nuxt(?:\/ui|\+ui@).*\/runtime\/components\/(?:prose|content)$/.test(
+              path
+            )
+          ) {
+            directories.splice(index, 1);
+          }
+        }
+      });
+    });
+  },
+});
+
 export default defineNuxtConfig({
   compatibilityDate: "2026-08-01",
   devtools: { enabled: false },
@@ -52,6 +75,7 @@ export default defineNuxtConfig({
   },
   css: ["~/assets/css/main.css"],
   modules: [
+    "@nuxt/ui",
     "@nuxt/image",
     "@nuxt/eslint",
     "@nuxtjs/i18n",
@@ -68,7 +92,13 @@ export default defineNuxtConfig({
     "nuxt-ai-ready",
     "@vercel/analytics",
     curatedLlmsTxtModule,
+    preserveContentRenderersModule,
   ],
+  ui: {
+    fonts: false,
+    colorMode: false,
+    prose: false,
+  },
   site: {
     url: siteUrl,
     name: "The Law Offices of Brian M. Miranda, Esq.",
@@ -253,7 +283,6 @@ export default defineNuxtConfig({
     },
   },
   vite: {
-    plugins: [tailwindcss()],
     optimizeDeps: {
       exclude: [
         "@nuxtjs/mdc > remark-gfm",

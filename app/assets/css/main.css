@@ -1,5 +1,6 @@
 /* Quiet Authority: graphite, dark teal, floral-white, sand, and brass create an editorial legal identity with restrained motion and paper-like depth. */
 @import "tailwindcss";
+@import "@nuxt/ui";
 
 :root {
   /* Semantic palette: neutrals lead, gold connects, teal interrupts. */
@@ -179,14 +180,42 @@ a:focus-visible {
   margin: 0 12px;
   border-left: 1px solid var(--color-border-default);
 }
-.top-bar-languages a[aria-current="page"] {
-  color: var(--graphite);
-  text-decoration: underline;
-  text-decoration-color: var(--brass);
-  text-underline-offset: 4px;
+/* Keep Nuxt UI styling local to the header control and its portalled menu. */
+.header-locale-select {
+  min-height: 44px;
+  width: 190px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--teal);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
-.top-bar-language-short {
-  display: none;
+.header-locale-select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.header-locale-content {
+  z-index: 120;
+  border: 1px solid var(--color-border-default);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--graphite);
+  font-family: "Manrope", sans-serif;
+  --ui-text: var(--graphite);
+  --ui-text-highlighted: var(--graphite);
+  --ui-bg-elevated: var(--paper);
+  --ui-bg-accented: var(--sand);
+}
+.header-locale-item {
+  min-height: 44px;
+  border-radius: 0;
+  cursor: pointer;
+}
+.header-locale-item[data-highlighted] {
+  background: var(--sand);
+  color: var(--graphite);
 }
 .site-header {
   height: var(--header-height);
@@ -2972,12 +3001,9 @@ main[tabindex="-1"]:focus {
 }
 
 @media (max-width: 480px) {
-  .top-bar-language-full {
-    display: none;
-  }
-
-  .top-bar-language-short {
-    display: inline;
+  .header-locale-select {
+    width: 166px;
+    font-size: 12px;
   }
 
   body {
