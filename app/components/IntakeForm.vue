@@ -1,45 +1,24 @@
 <script setup lang="ts">
-const content = computed(() => useSiteCopy().value.contactPage.intake);
-const form = reactive({
-  name: "",
-  contact: "",
-  preferredChannel: "Email",
-  message: "",
-  website: "",
-});
-const timingToken = ref("");
-const status = ref<"idle" | "sending" | "success" | "error">("idle");
+import { trackInquiryConversion } from "~/utils/google-tag";
 
-async function refreshTimingToken() {
-  const response = await $fetch<{ token: string }>("/api/intake-token");
-  timingToken.value = response.token;
-}
+const content = computed(() => useSiteCopy().value.contactPage.intake);
+const { googleAdsConversionId, googleAdsConversionLabel } =
+  useRuntimeConfig().public;
+const { form, status, refreshTimingToken, submit } = useIntakeSubmission(
+  $fetch,
+  () =>
+    trackInquiryConversion(
+      window,
+      googleAdsConversionId,
+      googleAdsConversionLabel
+    )
+);
 
 onMounted(() => {
   refreshTimingToken().catch(() => {
-    status.value = "error";
+    if (status.value === "idle") status.value = "error";
   });
 });
-
-async function submit() {
-  status.value = "sending";
-  try {
-    await $fetch("/api/intake", {
-      method: "POST",
-      body: { ...form, timingToken: timingToken.value },
-    });
-    status.value = "success";
-    form.name = "";
-    form.contact = "";
-    form.message = "";
-    form.website = "";
-    refreshTimingToken().catch(() => {
-      timingToken.value = "";
-    });
-  } catch {
-    status.value = "error";
-  }
-}
 </script>
 
 <template>

@@ -74,5 +74,13 @@ export default defineEventHandler(async event => {
     });
   }
 
-  return { ok: true };
+  const receipt: unknown = await response.json().catch(() => null);
+  if (!z.object({ id: z.string().trim().min(1) }).safeParse(receipt).success) {
+    throw createError({
+      statusCode: 502,
+      statusMessage: "Intake delivery not confirmed",
+    });
+  }
+
+  return { ok: true, accepted: true };
 });

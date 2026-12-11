@@ -68,6 +68,8 @@ export default defineNuxtConfig({
     },
     public: {
       siteUrl,
+      googleAdsConversionId: "",
+      googleAdsConversionLabel: "",
     },
   },
   content: {

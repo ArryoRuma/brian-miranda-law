@@ -54,9 +54,24 @@ of `pnpm check` or CI.
 The Vercel deployment keeps the public pages prerendered and adds the intake function only when deployed with the Vercel Nitro preset. Configure these deployment variables before production activation:
 
 - Google Analytics 4 is installed directly in the Nuxt app with measurement ID `G-1Q7V5SLP5M`.
+- `NUXT_PUBLIC_GOOGLE_ADS_CONVERSION_ID`: Google Ads conversion ID, including the `AW-` prefix.
+- `NUXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL`: label for the Website Inquiry Submitted action.
 - `RESEND_API_KEY` authenticates the intake delivery request.
 - `RESEND_FROM_EMAIL` must be a Resend-verified sender address.
 - `RESEND_TO_EMAIL` is optional and defaults to `bmiranda@bmirandalaw.com`.
+
+Set both Google Ads variables in the build environment for prerendered pages.
+If either is unset, GA4 still runs and the site sends no Ads conversion. All
+three contact languages use the same conversion action. It fires only when
+Resend accepts an inquiry and sends only the destination, without Enhanced
+Conversions. The cookie notice remains informational; dismissal is not consent.
+
+GA4 records `call_click`, `text_click`, and `whatsapp_click` on public site
+links. It records `intake_accepted` after the intake API confirms acceptance.
+Use `intake_accepted` for verified form counts. After deploying, change the
+existing GA4 `generate_lead` rule to match only `event_name = intake_accepted`
+so leads reflect accepted inquiries. Choose one primary bidding action per
+inquiry when both the native Ads tag and a GA4 import are in use.
 
 The intake endpoint returns an unavailable response until the Resend variables are configured; it does not store submissions locally.
 

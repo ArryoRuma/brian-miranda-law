@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { buildAttorneyNode, buildWebsiteNode } from "~~/lib/seo/schema";
 
+import {
+  googleAnalyticsId,
+  initializeGoogleTag,
+  trackContactLinkClick,
+} from "~/utils/google-tag";
+
 const siteCopy = useSiteCopy();
 const site = computed(() => siteCopy.value.site);
 
@@ -9,24 +15,39 @@ useSchemaOrg([
   buildAttorneyNode(siteCopy.value),
 ]);
 
-const startAnalytics = () => {
-  const initialization = document.createElement("script");
-  initialization.textContent =
-    "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-1Q7V5SLP5M');";
-  document.head.append(initialization);
+const { googleAdsConversionId, googleAdsConversionLabel } =
+  useRuntimeConfig().public;
+const route = useRoute();
 
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = "https://www.googletagmanager.com/gtag/js?id=G-1Q7V5SLP5M";
-  document.head.append(script);
-};
+function handleContactClick(event: MouseEvent) {
+  if (route.path.startsWith("/start/") || !(event.target instanceof Element)) {
+    return;
+  }
+
+  const href = event.target.closest("a[href]")?.getAttribute("href");
+  if (href) trackContactLinkClick(window, href);
+}
 
 onMounted(() => {
+  initializeGoogleTag(window, googleAdsConversionId, googleAdsConversionLabel);
+  document.addEventListener("click", handleContactClick);
+
+  const startAnalytics = () => {
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`;
+    document.head.append(script);
+  };
+
   if (typeof window.requestIdleCallback === "function") {
     window.requestIdleCallback(startAnalytics, { timeout: 5000 });
   } else {
     window.setTimeout(startAnalytics, 1000);
   }
+});
+
+onBeforeUnmount(() => {
+  document.removeEventListener("click", handleContactClick);
 });
 
 useHead(() => ({
