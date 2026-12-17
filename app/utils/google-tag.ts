@@ -9,11 +9,19 @@ declare global {
 
 type GoogleTagWindow = Pick<Window, "dataLayer" | "gtag">;
 
+type WebsitePhoneConversion = {
+  id: string;
+  label: string;
+  number: string;
+  onNumber: (formattedNumber: string, mobileNumber: string) => void;
+};
+
 // Set up the queue immediately; only the external script is deferred.
 export function initializeGoogleTag(
   target: GoogleTagWindow,
   conversionId: string,
-  conversionLabel: string
+  conversionLabel: string,
+  phoneConversion?: WebsitePhoneConversion
 ) {
   const dataLayer = (target.dataLayer ??= []);
   target.gtag ??= function () {
@@ -23,8 +31,23 @@ export function initializeGoogleTag(
   };
   target.gtag("js", new Date());
   target.gtag("config", googleAnalyticsId);
+  const adsIds = new Set<string>();
   if (conversionId.trim() && conversionLabel.trim()) {
-    target.gtag("config", conversionId.trim());
+    adsIds.add(conversionId.trim());
+  }
+  const phoneId = phoneConversion?.id.trim();
+  const phoneLabel = phoneConversion?.label.trim();
+  if (phoneConversion && phoneId && phoneLabel) {
+    adsIds.add(phoneId);
+  }
+  for (const id of adsIds) {
+    target.gtag("config", id);
+  }
+  if (phoneConversion && phoneId && phoneLabel) {
+    target.gtag("config", `${phoneId}/${phoneLabel}`, {
+      phone_conversion_number: phoneConversion.number,
+      phone_conversion_callback: phoneConversion.onNumber,
+    });
   }
 }
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Mail, MapPin, MessageCircle, Phone, Smartphone } from "@lucide/vue";
-import { getPhoneHref, getTextHref, getWhatsAppHref } from "~/data/routes";
+import { getTextHref, getWhatsAppHref } from "~/data/routes";
 import { buildEditorialPageSchema } from "~~/lib/seo/schema";
 
 const siteCopy = useSiteCopy();
@@ -12,6 +12,7 @@ const page = computed(() => {
   return value;
 });
 const contact = computed(() => site.value.contact);
+const { phone, callLabel } = useWebsitePhone();
 
 const icons = {
   call: Phone,
@@ -20,7 +21,7 @@ const icons = {
   email: Mail,
 };
 function actionHref(id: "call" | "text" | "whatsapp" | "email") {
-  if (id === "call") return getPhoneHref(contact.value.phoneHref);
+  if (id === "call") return phone.value.href;
   if (id === "text") return getTextHref(contact.value.phoneHref);
   if (id === "whatsapp") return getWhatsAppHref(contact.value.phoneHref);
   return `mailto:${contact.value.email}`;
@@ -66,11 +67,17 @@ useSchemaOrg(buildEditorialPageSchema(siteCopy.value, page.value));
             :href="action.href"
             :target="action.external ? '_blank' : undefined"
             :rel="action.external ? 'noreferrer' : undefined"
-            :aria-label="action.label"
+            :aria-label="
+              action.id === 'call' ? callLabel(action.label) : action.label
+            "
           >
             <component :is="icons[action.id]" :size="22" aria-hidden="true" />
             <span>{{ action.shortLabel }}</span>
-            <strong>{{ content.optionValues[action.id] }}</strong>
+            <strong>{{
+              action.id === "call"
+                ? phone.display
+                : content.optionValues[action.id]
+            }}</strong>
           </a>
         </div>
       </div>

@@ -12,7 +12,7 @@ import {
   Star,
   UserRound,
 } from "@lucide/vue";
-import { getPhoneHref, getTextHref, getWhatsAppHref } from "~/data/routes";
+import { getTextHref, getWhatsAppHref } from "~/data/routes";
 
 const props = defineProps<{
   location?: {
@@ -27,7 +27,7 @@ const { languageLinks, locale, localizePath } = useSiteLocale();
 const content = computed(() => siteCopy.value.home);
 const site = computed(() => siteCopy.value.site);
 const contact = computed(() => site.value.contact);
-const phoneHref = computed(() => getPhoneHref(contact.value.phoneHref));
+const { phone } = useWebsitePhone();
 const textHref = computed(() => getTextHref(contact.value.phoneHref));
 const whatsAppHref = computed(() => getWhatsAppHref(contact.value.phoneHref));
 const whyIcons = {
@@ -131,7 +131,7 @@ useSchemaOrg([
         </div>
         <p class="hero-direct-contact">
           <span>{{ content.hero.contactPrompt }}</span>
-          <a :href="phoneHref">{{ content.hero.callLabel }}</a
+          <a :href="phone.href">{{ content.hero.callLabel }}</a
           >{{ `${content.hero.contactSeparator} ` }}
           <a :href="textHref">{{ content.hero.textLabel }}</a
           >{{ ` ${content.hero.contactFinalSeparator} ` }}

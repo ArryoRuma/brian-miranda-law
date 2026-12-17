@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { getPhoneHref } from "~/data/routes";
 import { locationHubPath } from "~~/lib/content/schema";
 
 const siteCopy = useSiteCopy();
@@ -8,6 +7,7 @@ const { homePath, languageLinks, locale, localizePath } = useSiteLocale();
 const site = computed(() => siteCopy.value.site);
 const copy = computed(() => site.value.footer);
 const contact = computed(() => site.value.contact);
+const { phone } = useWebsitePhone();
 const currentYear = new Date().getFullYear();
 const resourceLinks = computed(() => [
   ...site.value.navigation.resources,
@@ -70,7 +70,7 @@ const resourceLinks = computed(() => [
 
     <div class="footer-contact-column">
       <h2>{{ copy.contactHeading }}</h2>
-      <a :href="getPhoneHref(contact.phoneHref)">{{ contact.phoneDisplay }}</a>
+      <a :href="phone.href">{{ phone.display }}</a>
       <a :href="`mailto:${contact.email}`">{{ contact.email }}</a>
       <a :href="contact.mapUrl" target="_blank" rel="noreferrer">
         {{ contact.addressLines[0] }}<br />

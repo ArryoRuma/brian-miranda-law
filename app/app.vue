@@ -15,9 +15,14 @@ useSchemaOrg([
   buildAttorneyNode(siteCopy.value),
 ]);
 
-const { googleAdsConversionId, googleAdsConversionLabel } =
-  useRuntimeConfig().public;
+const {
+  googleAdsConversionId,
+  googleAdsConversionLabel,
+  googleAdsPhoneConversionId,
+  googleAdsPhoneConversionLabel,
+} = useRuntimeConfig().public;
 const route = useRoute();
+const { setForwardingPhone } = useWebsitePhone();
 
 function handleContactClick(event: MouseEvent) {
   if (route.path.startsWith("/start/") || !(event.target instanceof Element)) {
@@ -29,7 +34,12 @@ function handleContactClick(event: MouseEvent) {
 }
 
 onMounted(() => {
-  initializeGoogleTag(window, googleAdsConversionId, googleAdsConversionLabel);
+  initializeGoogleTag(window, googleAdsConversionId, googleAdsConversionLabel, {
+    id: googleAdsPhoneConversionId,
+    label: googleAdsPhoneConversionLabel,
+    number: site.value.contact.phoneDisplay,
+    onNumber: setForwardingPhone,
+  });
   document.addEventListener("click", handleContactClick);
 
   const startAnalytics = () => {

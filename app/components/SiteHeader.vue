@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { Check, ChevronDown, Menu, Phone, X } from "@lucide/vue";
 import { en, es, pt_br } from "@nuxt/ui/locale";
-import { getPhoneHref } from "~/data/routes";
 
 const route = useRoute();
 const { homePath, locale, localizePath, switchLocalePath } = useSiteLocale();
@@ -20,7 +19,7 @@ const navigation = computed(() =>
   siteCopy.value.site.navigation.primary.filter(item => item.id !== "resources")
 );
 const copy = computed(() => siteCopy.value.site.header);
-const contact = computed(() => siteCopy.value.site.contact);
+const { phone } = useWebsitePhone();
 const topBarCopy = computed(
   () =>
     ({
@@ -114,12 +113,12 @@ onBeforeUnmount(() => {
   <div class="header-top-bar">
     <div class="header-top-contact">
       <a
-        :href="getPhoneHref(contact.phoneHref)"
-        :aria-label="`${topBarCopy.call}: ${contact.phoneDisplay}`"
+        :href="phone.href"
+        :aria-label="`${topBarCopy.call}: ${phone.display}`"
       >
         <Phone :size="16" aria-hidden="true" />
         <span class="top-bar-call-label">{{ topBarCopy.call }} · </span>
-        <strong>{{ contact.phoneDisplay }}</strong>
+        <strong>{{ phone.display }}</strong>
       </a>
       <span class="top-bar-divider" aria-hidden="true" />
       <div

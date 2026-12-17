@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { MessageSquareText, Phone } from "@lucide/vue";
-import { getPhoneHref, getTextHref, getWhatsAppHref } from "~/data/routes";
+import { getTextHref, getWhatsAppHref } from "~/data/routes";
 
 withDefaults(
   defineProps<{
@@ -17,10 +17,11 @@ withDefaults(
 
 const siteCopy = useSiteCopy();
 const site = computed(() => siteCopy.value.site);
+const { phone, callLabel: formatCallLabel } = useWebsitePhone();
 
 function actionHref(id: "call" | "text" | "whatsapp" | "email") {
   const contact = site.value.contact;
-  if (id === "call") return getPhoneHref(contact.phoneHref);
+  if (id === "call") return phone.value.href;
   if (id === "text") return getTextHref(contact.phoneHref);
   if (id === "whatsapp") return getWhatsAppHref(contact.phoneHref);
   return `mailto:${contact.email}`;
@@ -45,7 +46,7 @@ const textAction = computed(() => {
     <a
       class="contact-action contact-action-call"
       :href="callAction.href"
-      :aria-label="callAction.label"
+      :aria-label="formatCallLabel(callAction.label)"
     >
       <Phone :size="18" aria-hidden="true" />
       <span>{{ callLabel ?? callAction.shortLabel }}</span>

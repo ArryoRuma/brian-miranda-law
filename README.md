@@ -54,24 +54,26 @@ of `pnpm check` or CI.
 The Vercel deployment keeps the public pages prerendered and adds the intake function only when deployed with the Vercel Nitro preset. Configure these deployment variables before production activation:
 
 - Google Analytics 4 is installed directly in the Nuxt app with measurement ID `G-1Q7V5SLP5M`.
-- `NUXT_PUBLIC_GOOGLE_ADS_CONVERSION_ID`: Google Ads conversion ID, including the `AW-` prefix.
-- `NUXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL`: label for the Website Inquiry Submitted action.
+- `NUXT_PUBLIC_GOOGLE_ADS_CONVERSION_ID`: optional native Google Ads inquiry conversion ID, including the `AW-` prefix.
+- `NUXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL`: optional native inquiry conversion label (not the phone conversion label).
+- `NUXT_PUBLIC_GOOGLE_ADS_PHONE_CONVERSION_ID` and `NUXT_PUBLIC_GOOGLE_ADS_PHONE_CONVERSION_LABEL`: the separate Website Phone Call conversion. Both default to the configured Google Ads account and phone conversion in `nuxt.config.ts`; set either to an empty string to opt out.
 - `RESEND_API_KEY` authenticates the intake delivery request.
 - `RESEND_FROM_EMAIL` must be a Resend-verified sender address.
 - `RESEND_TO_EMAIL` is optional and defaults to `bmiranda@bmirandalaw.com`.
 
-Set both Google Ads variables in the build environment for prerendered pages.
-If either is unset, GA4 still runs and the site sends no Ads conversion. All
-three contact languages use the same conversion action. It fires only when
+Set both optional native inquiry variables in the build environment for prerendered pages if that action is needed.
+If either is unset, GA4 still runs and the site sends no native inquiry conversion. All
+three contact languages use the same inquiry conversion action. It fires only when
 Resend accepts an inquiry and sends only the destination, without Enhanced
 Conversions. The cookie notice remains informational; dismissal is not consent.
 
 GA4 records `call_click`, `text_click`, and `whatsapp_click` on public site
 links. It records `intake_accepted` after the intake API confirms acceptance.
-Use `intake_accepted` for verified form counts. After deploying, change the
-existing GA4 `generate_lead` rule to match only `event_name = intake_accepted`
-so leads reflect accepted inquiries. Choose one primary bidding action per
+Use `intake_accepted` for verified form counts. Do not count contact-page views
+as `generate_lead` or as primary conversions. Choose one primary bidding action per
 inquiry when both the native Ads tag and a GA4 import are in use.
+
+The Google Ads phone conversion uses the shared contact number and Google's forwarding-number callback. It replaces only public call links and their displayed numbers when Google supplies a valid number; SMS, WhatsApp, preview links and structured data retain the firm number. Phone link clicks remain separate GA4 events. The phone conversion is independent of the optional native inquiry conversion. The GA4-imported Website Inquiry Submitted action does not require the native inquiry environment variables; do not configure the phone label as an inquiry label.
 
 The intake endpoint returns an unavailable response until the Resend variables are configured; it does not store submissions locally.
 
