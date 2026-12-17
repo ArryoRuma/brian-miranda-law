@@ -102,6 +102,9 @@ const resourceLinks = computed(() => [
         <NuxtLink :to="localizePath('/cookies')">{{
           copy.cookiesLabel
         }}</NuxtLink>
+        <ClientOnly>
+          <ConsentDialogLink class="footer-privacy-settings" />
+        </ClientOnly>
         <NuxtLink :to="localizePath('/disclaimer')">{{
           copy.disclaimerLabel
         }}</NuxtLink>
@@ -191,11 +194,17 @@ const resourceLinks = computed(() => [
   font-size: 11px;
   min-height: 26px;
 }
+.footer-privacy-settings {
+  min-height: var(--tap-target);
+  color: var(--text-on-dark-muted);
+  font-size: 11px;
+}
 .footer-design-credit {
   display: inline-flex;
   align-items: center;
 }
-.footer-legal-row a:hover {
+.footer-legal-row a:hover,
+.footer-privacy-settings:hover {
   color: var(--paper);
   text-decoration: underline;
   text-underline-offset: 4px;

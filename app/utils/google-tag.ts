@@ -9,6 +9,11 @@ declare global {
 
 type GoogleTagWindow = Pick<Window, "dataLayer" | "gtag">;
 
+type TrackingConsent = {
+  measurement: boolean;
+  marketing: boolean;
+};
+
 type WebsitePhoneConversion = {
   id: string;
   label: string;
@@ -16,52 +21,85 @@ type WebsitePhoneConversion = {
   onNumber: (formattedNumber: string, mobileNumber: string) => void;
 };
 
-// Set up the queue immediately; only the external script is deferred.
-export function initializeGoogleTag(
+// Queue consent before initializing any destination and return the loader ID once.
+export function updateGoogleTag(
   target: GoogleTagWindow,
-  conversionId: string,
-  conversionLabel: string,
-  phoneConversion?: WebsitePhoneConversion
+  consent: TrackingConsent,
+  previous: TrackingConsent,
+  {
+    conversionId,
+    conversionLabel,
+    phoneConversion,
+  }: {
+    conversionId: string;
+    conversionLabel: string;
+    phoneConversion?: WebsitePhoneConversion;
+  }
 ) {
+  const inquiryId = conversionLabel.trim() ? conversionId.trim() : "";
+  const phoneId = phoneConversion?.label.trim()
+    ? phoneConversion.id.trim()
+    : "";
+  const tagId = consent.measurement
+    ? googleAnalyticsId
+    : consent.marketing
+      ? inquiryId || phoneId
+      : "";
+  const started = Boolean(target.gtag);
+  if (!started && !tagId) return;
+  if (
+    started &&
+    consent.measurement === previous.measurement &&
+    consent.marketing === previous.marketing
+  ) {
+    return;
+  }
+
   const dataLayer = (target.dataLayer ??= []);
-  target.gtag ??= function () {
+  const gtag = (target.gtag ??= function () {
     // The Google tag queue expects each command as an arguments object.
     // eslint-disable-next-line prefer-rest-params
     dataLayer.push(arguments);
-  };
-  target.gtag("js", new Date());
-  target.gtag("config", googleAnalyticsId);
-  const adsIds = new Set<string>();
-  if (conversionId.trim() && conversionLabel.trim()) {
-    adsIds.add(conversionId.trim());
+  });
+  const adsConsent = consent.marketing ? "granted" : "denied";
+  gtag("consent", started ? "update" : "default", {
+    analytics_storage: consent.measurement ? "granted" : "denied",
+    ad_storage: adsConsent,
+    ad_user_data: adsConsent,
+    ad_personalization: adsConsent,
+  });
+  if (!started) gtag("js", new Date());
+  if (consent.measurement && !previous.measurement) {
+    gtag("config", googleAnalyticsId);
   }
-  const phoneId = phoneConversion?.id.trim();
-  const phoneLabel = phoneConversion?.label.trim();
-  if (phoneConversion && phoneId && phoneLabel) {
-    adsIds.add(phoneId);
+  if (consent.marketing && !previous.marketing) {
+    for (const id of new Set([inquiryId, phoneId])) {
+      if (id) gtag("config", id);
+    }
+    if (phoneConversion && phoneId) {
+      gtag("config", `${phoneId}/${phoneConversion.label.trim()}`, {
+        phone_conversion_number: phoneConversion.number,
+        phone_conversion_callback: phoneConversion.onNumber,
+      });
+    }
   }
-  for (const id of adsIds) {
-    target.gtag("config", id);
-  }
-  if (phoneConversion && phoneId && phoneLabel) {
-    target.gtag("config", `${phoneId}/${phoneLabel}`, {
-      phone_conversion_number: phoneConversion.number,
-      phone_conversion_callback: phoneConversion.onNumber,
-    });
-  }
+  if (!started) return tagId;
 }
 
 export function trackInquiryConversion(
   target: GoogleTagWindow,
+  consent: TrackingConsent,
   conversionId: string,
   conversionLabel: string
 ) {
   const id = conversionId.trim();
   const label = conversionLabel.trim();
   try {
-    target.gtag?.("event", "intake_accepted", { send_to: googleAnalyticsId });
+    if (consent.measurement) {
+      target.gtag?.("event", "intake_accepted", { send_to: googleAnalyticsId });
+    }
   } finally {
-    if (id && label) {
+    if (consent.marketing && id && label) {
       target.gtag?.("event", "conversion", { send_to: `${id}/${label}` });
     }
   }

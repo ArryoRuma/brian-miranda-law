@@ -1,6 +1,7 @@
 import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { local, manifest } from "c15t/vue";
 import { defineNuxtModule } from "nuxt/kit";
 import type { ModuleOptions as SchemaOrgOptions } from "nuxt-schema-org";
 import { localeDefinitions } from "./lib/content/localization";
@@ -14,6 +15,9 @@ const siteUrl = "https://bmirandalaw.com";
 const repository = loadRepositoryContent(rootDirectory);
 const pageRoutes = getSitePageRoutes(repository);
 const curatedLlmsTxt = buildLlmsTxt(repository.siteCopy, repository.blogPosts);
+const consentBackendUrl =
+  process.env.NUXT_PUBLIC_C15T_BACKEND_URL ||
+  process.env.NUXT_PUBLIC_INTH_PROJECT_URL;
 
 const curatedLlmsTxtModule = defineNuxtModule({
   meta: { name: "curated-llms-txt" },
@@ -94,10 +98,50 @@ export default defineNuxtConfig({
     "nuxt-link-checker",
     "nuxt-skew-protection",
     "nuxt-ai-ready",
-    "@vercel/analytics",
+    "c15t/vue",
     curatedLlmsTxtModule,
     preserveContentRenderersModule,
   ],
+  c15t: {
+    mode: consentBackendUrl
+      ? manifest()
+      : local({
+          policyRules: [
+            {
+              id: "site-opt-in",
+              match: { isDefault: true, fallback: true },
+              model: "opt-in",
+              prompt: "choice",
+              categories: ["measurement", "marketing"],
+              scopeMode: "strict",
+              actions: ["accept", "reject", "customize"],
+              privacySignals: {
+                gpc: { denyCategories: ["measurement", "marketing"] },
+              },
+            },
+          ],
+        }),
+    reportSessions: false,
+    clearOnRevocation: {
+      measurement: { cookies: ["_ga", "_ga_*"] },
+      marketing: { cookies: ["_gcl_*", "gwcc"] },
+    },
+    colorScheme: "light",
+    tokens: {
+      "c15t-surface": "var(--color-surface-light)",
+      "c15t-surface-hover": "var(--color-surface-warm)",
+      "c15t-border": "var(--color-border-default)",
+      "c15t-text": "var(--color-text-dark)",
+      "c15t-text-muted": "var(--color-text-muted)",
+      "c15t-primary": "var(--color-brand-accent)",
+      "c15t-primary-hover": "var(--color-brand-accent-dark)",
+      "c15t-text-on-primary": "var(--color-text-on-dark)",
+      "c15t-font-family": '"Manrope", sans-serif',
+      "c15t-radius-sm": "0",
+      "c15t-radius-md": "0",
+      "c15t-radius-lg": "0",
+    },
+  },
   ui: {
     fonts: false,
     colorMode: false,

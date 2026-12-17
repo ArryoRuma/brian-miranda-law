@@ -454,38 +454,6 @@ h2 em {
   color: #8b241e;
 }
 
-.cookie-notice {
-  position: fixed;
-  z-index: 20;
-  right: 1rem;
-  bottom: 1rem;
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-  max-width: 32rem;
-  padding: 1rem;
-  background: #2c2c2c;
-  color: #fff;
-  box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.2);
-}
-
-.cookie-notice p {
-  margin: 0.35rem 0;
-}
-
-.cookie-notice a,
-.cookie-notice button {
-  color: inherit;
-  text-decoration: underline;
-}
-
-.cookie-notice button {
-  flex: 0 0 auto;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  font: inherit;
-}
 .button:active,
 .card-arrow:active {
   transform: scale(0.97);

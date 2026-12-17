@@ -1,13 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   googleAnalyticsId,
-  initializeGoogleTag,
   trackContactLinkClick,
   trackInquiryConversion,
+  updateGoogleTag,
 } from "../../app/utils/google-tag";
 import { resolveForwardingPhone } from "../../app/utils/forwarding-phone";
 
 describe("website phone conversion", () => {
+  const denied = { measurement: false, marketing: false };
+  const allowed = { measurement: true, marketing: true };
   const phone = {
     id: "AW-123",
     label: "phone-label",
@@ -17,7 +19,11 @@ describe("website phone conversion", () => {
 
   it("configures the phone destination independently of native inquiry tracking", () => {
     const target = { gtag: vi.fn() };
-    initializeGoogleTag(target, "", "", phone);
+    updateGoogleTag(target, allowed, denied, {
+      conversionId: "",
+      conversionLabel: "",
+      phoneConversion: phone,
+    });
     expect(target.gtag.mock.calls.slice(1)).toEqual([
       ["config", googleAnalyticsId],
       ["config", phone.id],
@@ -32,7 +38,7 @@ describe("website phone conversion", () => {
     ]);
 
     target.gtag.mockClear();
-    trackInquiryConversion(target, "", "");
+    trackInquiryConversion(target, allowed, "", "");
     expect(target.gtag.mock.calls).toEqual([
       ["event", "intake_accepted", { send_to: googleAnalyticsId }],
     ]);
@@ -40,16 +46,54 @@ describe("website phone conversion", () => {
 
   it("configures a shared Ads account only once", () => {
     const target = { gtag: vi.fn() };
-    initializeGoogleTag(target, phone.id, "inquiry-label", phone);
+    updateGoogleTag(target, allowed, denied, {
+      conversionId: phone.id,
+      conversionLabel: "inquiry-label",
+      phoneConversion: phone,
+    });
     expect(
       target.gtag.mock.calls.filter(
         ([op, id]) => op === "config" && id === phone.id
       )
     ).toHaveLength(1);
-    trackInquiryConversion(target, phone.id, "inquiry-label");
+    trackInquiryConversion(target, allowed, phone.id, "inquiry-label");
     expect(target.gtag).toHaveBeenLastCalledWith("event", "conversion", {
       send_to: `${phone.id}/inquiry-label`,
     });
+  });
+
+  it("waits for consent and configures each newly allowed destination once", () => {
+    const target = { dataLayer: [] as IArguments[] };
+    const settings = {
+      conversionId: phone.id,
+      conversionLabel: "inquiry-label",
+      phoneConversion: phone,
+    };
+    const marketingOnly = { measurement: false, marketing: true };
+    const commands = () => target.dataLayer.map(command => Array.from(command));
+
+    expect(updateGoogleTag(target, denied, denied, settings)).toBeUndefined();
+    expect(commands()).toEqual([]);
+    expect(updateGoogleTag(target, marketingOnly, denied, settings)).toBe(
+      phone.id
+    );
+    expect(commands()[0]).toEqual([
+      "consent",
+      "default",
+      {
+        analytics_storage: "denied",
+        ad_storage: "granted",
+        ad_user_data: "granted",
+        ad_personalization: "granted",
+      },
+    ]);
+    expect(commands()).not.toContainEqual(["config", googleAnalyticsId]);
+
+    expect(
+      updateGoogleTag(target, allowed, marketingOnly, settings)
+    ).toBeUndefined();
+    expect(commands()).toContainEqual(["config", googleAnalyticsId]);
+    expect(commands().filter(([, id]) => id === phone.id)).toHaveLength(1);
   });
 
   it("keeps the phone, text and WhatsApp click events distinct", () => {

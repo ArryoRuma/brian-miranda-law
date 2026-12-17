@@ -53,7 +53,7 @@ of `pnpm check` or CI.
 
 The Vercel deployment keeps the public pages prerendered and adds the intake function only when deployed with the Vercel Nitro preset. Configure these deployment variables before production activation:
 
-- Google Analytics 4 is installed directly in the Nuxt app with measurement ID `G-1Q7V5SLP5M`.
+- `NUXT_PUBLIC_C15T_BACKEND_URL` enables c15t's hosted policy and consent records. Add the site to the project's trusted origins and configure an opt-in prompt with Analytics and Marketing in English, Spanish, and Portuguese. Set the URL at build time so Nuxt can bundle the policy. Rebuild after updating it.
 - `NUXT_PUBLIC_GOOGLE_ADS_CONVERSION_ID`: optional native Google Ads inquiry conversion ID, including the `AW-` prefix.
 - `NUXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL`: optional native inquiry conversion label (not the phone conversion label).
 - `NUXT_PUBLIC_GOOGLE_ADS_PHONE_CONVERSION_ID` and `NUXT_PUBLIC_GOOGLE_ADS_PHONE_CONVERSION_LABEL`: the separate Website Phone Call conversion. Both default to the configured Google Ads account and phone conversion in `nuxt.config.ts`; set either to an empty string to opt out.
@@ -62,10 +62,17 @@ The Vercel deployment keeps the public pages prerendered and adds the intake fun
 - `RESEND_TO_EMAIL` is optional and defaults to `bmiranda@bmirandalaw.com`.
 
 Set both optional native inquiry variables in the build environment for prerendered pages if that action is needed.
-If either is unset, GA4 still runs and the site sends no native inquiry conversion. All
-three contact languages use the same inquiry conversion action. It fires only when
-Resend accepts an inquiry and sends only the destination, without Enhanced
-Conversions. The cookie notice remains informational; dismissal is not consent.
+If either is unset, the site skips the native Ads inquiry conversion. All three
+contact languages use the same inquiry conversion action. It fires only with
+Marketing permission after Resend accepts an inquiry and sends only the
+destination, without Enhanced Conversions.
+
+Without a backend URL, c15t uses a sitewide opt-in policy for local development
+and builds. Choices stay in the visitor's browser. The banner and the footer's
+Privacy Settings button appear after hydration on the prerendered pages. The
+button reopens the preferences dialog. Analytics permission enables Vercel Web
+Analytics and GA4 (`G-1Q7V5SLP5M`). Marketing permission enables Google Ads inquiry
+and website call conversions. The intake form can submit with any consent choice.
 
 GA4 records `call_click`, `text_click`, and `whatsapp_click` on public site
 links. It records `intake_accepted` after the intake API confirms acceptance.

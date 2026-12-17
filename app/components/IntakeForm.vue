@@ -2,6 +2,7 @@
 import { trackInquiryConversion } from "~/utils/google-tag";
 
 const content = computed(() => useSiteCopy().value.contactPage.intake);
+const consent = useConsent();
 const { googleAdsConversionId, googleAdsConversionLabel } =
   useRuntimeConfig().public;
 const { form, status, refreshTimingToken, submit } = useIntakeSubmission(
@@ -9,6 +10,7 @@ const { form, status, refreshTimingToken, submit } = useIntakeSubmission(
   () =>
     trackInquiryConversion(
       window,
+      consent.value,
       googleAdsConversionId,
       googleAdsConversionLabel
     )

@@ -158,9 +158,11 @@ missing. Avoid repository-wide `pnpm format` for a small documentation edit.
 - Current limitations: rate limits are process-local and trust forwarded IP
   headers; tokens are not single-use; handlers have no explicit origin check.
   Do not describe these as durable distributed abuse protection.
-- Analytics starts after mount/idle. `CookieNotice.vue` remembers dismissal in
-  localStorage; it is not an analytics consent gate. Keep policy descriptions
-  aligned with actual behavior and obtain owner/legal direction for policy changes.
+- c15t controls GA4 and Vercel Web Analytics through Analytics permission.
+  Marketing permission controls Google Ads inquiry and call conversion tracking.
+  The footer opens consent preferences, and the intake form accepts any consent
+  choice. Keep policy descriptions aligned with actual behavior and obtain
+  owner/legal direction for policy changes.
 
 ## Testing and verification
 
