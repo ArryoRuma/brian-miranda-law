@@ -127,6 +127,12 @@ export default defineNuxtConfig({
       marketing: { cookies: ["_gcl_*", "gwcc"] },
     },
     colorScheme: "light",
+    hideBranding: true,
+    components: {
+      banner: {
+        title: { class: "site-consent-banner-title" },
+      },
+    },
     tokens: {
       "c15t-surface": "var(--color-surface-light)",
       "c15t-surface-hover": "var(--color-surface-warm)",
